@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GateCraft</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 4'><path fill='%2330d158' d='M0 0h2a2 2 0 0 1 0 4H0z'/></svg>">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>GateCraft</h1>
+    <p>Click an output pin, then an input pin, to wire them. Click a wire to delete it.</p>
+  </header>
+
+  <main>
+    <section class="panel toolbar" aria-label="Components">
+      <div class="row" id="add">
+        <button type="button" data-add="INPUT">+ Toggle Input</button>
+        <button type="button" data-add="LED">+ LED Output</button>
+        <button type="button" data-add="AND">+ AND</button>
+        <button type="button" data-add="OR">+ OR</button>
+        <button type="button" data-add="NOT">+ NOT</button>
+        <button type="button" data-add="XOR">+ XOR</button>
+        <button type="button" data-add="NOR">+ NOR</button>
+        <button type="button" data-add="CLOCK">+ Clock</button>
+      </div>
+      <div class="row">
+        <button type="button" id="play">Pause</button>
+        <button type="button" id="step">Single Step</button>
+        <label>Speed <input type="range" id="speed" min="1" max="20" value="8"> <span id="speed-label"></span></label>
+        <span>Tick <b id="ticks">0</b></span>
+      </div>
+      <div class="row">
+        <button type="button" data-preset="half">Load Half Adder</button>
+        <button type="button" data-preset="latch">Load SR-Latch</button>
+        <button type="button" id="undo">Undo</button>
+        <button type="button" id="redo">Redo</button>
+        <button type="button" id="export">Export JSON</button>
+        <button type="button" id="import">Import JSON</button>
+        <button type="button" id="clear">Clear</button>
+        <input type="file" id="file" accept=".json,application/json" hidden>
+      </div>
+      <p id="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="panel">
+      <div id="scroller">
+        <svg id="board" width="1200" height="640" aria-label="Circuit board">
+          <defs>
+            <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+              <circle cx="1" cy="1" r="1" />
+            </pattern>
+          </defs>
+          <rect width="1200" height="640" fill="url(#grid)" />
+          <g id="wires"></g>
+          <path id="preview" class="wire preview" />
+          <g id="nodes"></g>
+        </svg>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

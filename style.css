@@ -1,0 +1,79 @@
+:root {
+  color-scheme: light;
+  --glass: rgba(255, 255, 255, 0.45);
+  --line: rgba(255, 255, 255, 0.75);
+  --text: #1d1d1f;
+  --muted: #45454d;
+  --accent: #007aff;
+  --high: #1a9e47;
+  --low: #8a8d9f;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  color: var(--text);
+  min-height: 100vh;
+  padding: 16px;
+  background: #eaf6ff url("background.svg") center / cover no-repeat fixed;
+}
+
+header { text-align: center; margin-bottom: 12px; }
+header p, #status { color: var(--muted); }
+main { max-width: 1228px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+
+.panel {
+  background: var(--glass);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  backdrop-filter: blur(28px) saturate(180%);
+  box-shadow: 0 20px 50px rgba(35, 45, 90, 0.18), 0 0 0 1px rgba(30, 40, 80, 0.06), inset 0 1px 0 #fff;
+  padding: 12px;
+}
+
+.toolbar { display: grid; gap: 8px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+#status { min-height: 1.3em; font-size: 0.85rem; }
+
+button {
+  font: inherit;
+  font-size: 0.85rem;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), inset 0 1px 0 #fff;
+  border-radius: 9px;
+  padding: 6px 11px;
+  cursor: pointer;
+}
+button:hover:not(:disabled) { background: #fff; }
+button:disabled { opacity: 0.35; cursor: not-allowed; }
+input[type="range"] { accent-color: var(--accent); vertical-align: middle; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+#scroller { overflow: auto; border-radius: 12px; background: rgba(255, 255, 255, 0.78); }
+#board { display: block; touch-action: none; user-select: none; }
+#grid circle { fill: rgba(0, 0, 0, 0.16); }
+
+.wire { fill: none; stroke: var(--low); stroke-width: 3; }
+.wire.high { stroke: var(--high); filter: drop-shadow(0 0 4px var(--high)); }
+.wire.preview { stroke: var(--accent); stroke-dasharray: 6 4; pointer-events: none; }
+.hit { fill: none; stroke: transparent; stroke-width: 14; cursor: pointer; }
+.hit:hover + .wire { stroke: #e0352b; }
+
+.node { cursor: grab; }
+.node .body { fill: #fff; stroke: var(--low); stroke-width: 1.5; }
+.node.high .body { stroke: var(--high); }
+.node text { fill: var(--text); font-size: 13px; font-weight: 600; text-anchor: middle; pointer-events: none; }
+.node .lamp { fill: #d9dbe4; }
+.node.high .lamp { fill: var(--high); filter: drop-shadow(0 0 8px var(--high)); }
+.pin { fill: #fff; stroke: var(--low); stroke-width: 2; cursor: crosshair; }
+.pin.high { fill: var(--high); stroke: var(--high); }
+.pin.pending { stroke: var(--accent); stroke-width: 4; }
+.remove circle { fill: #e0352b; }
+.remove text { font-size: 11px; fill: #fff; }
+.remove { cursor: pointer; opacity: 0; }
+.node:hover .remove, .node:focus-within .remove, .remove:focus { opacity: 1; }
+@media (hover: none) { .remove { opacity: 1; } }
